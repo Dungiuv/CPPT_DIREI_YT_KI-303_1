@@ -183,16 +183,28 @@ java -jar target\labs-4.0.0.jar --input data\input.csv --output out\report.txt
 
 ## 9. GitHub Actions і тестовий Pull Request
 
-Налаштований CI має виконати `test`, `verify` та `package` на Ubuntu,
-Windows і macOS та опублікувати JAR-артефакти. Тестовий PR і його CI ще
-не створено, тому посилання на PR, успішний запуск Actions та артефакти
-будуть додані після їх появи. Статус інших ОС не вважається успішним до
-фактичного проходження відповідних jobs.
+Роботу лабораторної № 4 відстежує
+[Issue #9](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/9).
+Зміни подано у [PR #10](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/10)
+із `Closes #9`. GitHub Actions run
+[№ 46275255471](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/46275255471)
+завершився успішно: перевірки `test`, `verify` і `package` пройшли на
+Ubuntu, Windows і macOS, а JAR завантажені як артефакти:
+[Ubuntu](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/46275255471/artifacts/15314864321),
+[Windows](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/46275255471/artifacts/15316060093)
+та
+[macOS](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/46275255471/artifacts/15316000918).
+Артефакти доступні до 27 лютого 2027 року.
 
-Після відкриття тестового PR до цього розділу слід додати посилання на PR,
-успішний запуск Actions та артефакти для кожної ОС. Після оновлення звіту
-та завершення перевірки PR можна буде злити й автоматично закрити
-пов'язаний Issue.
+| № GitHub Issue | Зміна | Перевірка |
+|---|---|---|
+| [Issue #9](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/9) | Stream API запити, Optional-пошук, тести й документація для лабораторної № 4 | [PR #10](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/10); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/46275255471) |
+| [Issue #7](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/7) | Ієрархія `Trip`, підтипи, enum, рівність, тести й документація | [PR #8](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/8); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/41656580366) |
+| [Issue #5](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/5) | Лабораторна робота № 2 | [PR #6](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/6) |
+| [Issue #3](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/3) | Реалізація попередньої лабораторної роботи | [PR #4](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/4) |
+
+PR #10 ще відкритий. Після його злиття Issue #9 закриється автоматично;
+після злиття також потрібно перевірити CI основної гілки.
 
 ## 10. Javadoc і документація
 
