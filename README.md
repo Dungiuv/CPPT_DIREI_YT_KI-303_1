@@ -58,8 +58,36 @@ vehicle;driver;km;fuelLiters;date
 `hashCode` реалізовані узгоджено в базовому класі; поїздки незмінні, тож
 їх можна безпечно зберігати в `HashSet`.
 
+## Потокові запити
+
+`TripQueries` містить незалежні послідовні запити до `List<Trip>`; кожен
+метод створює новий потік і не змінює початкову колекцію.
+
+| Метод | Stream API | Результат |
+|---|---|---|
+| `tripsOver100Km` | `filter` | Поїздки з кілометражем строго понад 100 км; рівно 100 км не входить |
+| `vehicleNames` | `map`, `distinct` | Унікальні назви авто в порядку першої появи |
+| `fuelConsumptionPer100KmByVehicle` | `groupingBy`, `teeing` | `Map<String, Double>`: зважена витрата за авто, сумарні літри / сумарні км × 100 |
+| `mileageStatistics` | `summarizingDouble` | Кількість, сума, середнє, мінімум і максимум кілометражу |
+| `topTrips` | `sorted`, `limit` | Топ поїздок: кілометраж за спаданням, дата за зростанням |
+| `findByVehicleAndDate` | `filter`, `findFirst` | `Optional<Trip>` для першого збігу авто й дати |
+
+Для порожньої статистики кількість, сума й середнє дорівнюють нулю,
+мінімум — `Double.POSITIVE_INFINITY`, максимум —
+`Double.NEGATIVE_INFINITY`. Для групи з нульовим сумарним кілометражем
+витрата визначена як `0.0`. `topTrips` відхиляє від'ємний ліміт, для
+нульового повертає порожній список, а ліміт більший за кількість записів —
+усі записи у відсортованому порядку.
+
+Контролер використовує потокову статистику кілометражу та суму фактичного
+пального для формування попередніх показників. Інші запити доступні окремо
+й протестовані, але не додають нових рядків у звіт, тому його формат
+залишається сумісним.
+
 ## Структура програми
 
+- `TripQueries` — stateless-компонент потокових запитів і зведених значень
+  для списку поїздок.
 - `Main` — мінімальна точка входу: запускає парсер параметрів, контролер і
   повідомляє про помилки аргументів.
 - `ArgumentsParser` — перевіряє аргументи командного рядка та повертає опції
@@ -101,7 +129,7 @@ Linux або macOS:
 ./mvnw test
 ./mvnw verify
 ./mvnw package
-java -jar target/labs-3.0.0.jar
+java -jar target/labs-4.0.0.jar
 ```
 
 Windows:
@@ -110,14 +138,14 @@ Windows:
 .\mvnw.cmd test
 .\mvnw.cmd verify
 .\mvnw.cmd package
-java -jar target\labs-3.0.0.jar
+java -jar target\labs-4.0.0.jar
 ```
 
 Типовий вхідний файл — [data/input.csv](./data/input.csv), типовий файл звіту —
 `out/report.txt`. Шляхи можна змінити:
 
 ```bash
-java -jar target/labs-3.0.0.jar --input data/input.csv --output out/report.txt
+java -jar target/labs-4.0.0.jar --input data/input.csv --output out/report.txt
 ```
 
 Підтримуються `-h` / `--help`, `--version`, `-i` / `--input PATH` та
@@ -129,10 +157,13 @@ java -jar target/labs-3.0.0.jar --input data/input.csv --output out/report.txt
 JUnit 5 перевіряє CLI, звіт, інваріанти `Trip`, фабрику `fromCsv`, коректні,
 граничні та хибні значення, категорії enum, поліморфні розрахунки,
 `equals`/`hashCode`, поведінку в `HashSet` і точний звіт для контрольного CSV.
-`verify` додатково запускає SpotBugs. GitHub Actions виконує `test`, `verify`
-і `package` на Ubuntu, Windows та macOS і завантажує зібрані JAR як артефакти.
-Для release-тега CI перевіряє, що номер версії у тегу відповідає версії у
-`pom.xml`.
+`TripQueriesTest` охоплює кожен запит, порожню колекцію, дублікати,
+100-кілометрову межу, порядок для однакового кілометражу, межі N,
+`Optional` і незмінність джерела; окремий тест порівнює Stream-запити з
+результатами незалежної циклової реалізації. `verify` додатково запускає
+SpotBugs. GitHub Actions виконує `test`, `verify` і `package` на Ubuntu,
+Windows та macOS і завантажує зібрані JAR як артефакти. Для release-тега CI
+перевіряє, що номер версії у тегу відповідає версії у `pom.xml`.
 
 Щоб згенерувати Javadoc:
 

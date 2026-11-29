@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.DoubleSummaryStatistics;
 import java.util.List;
 import java.util.Locale;
 
@@ -81,22 +82,15 @@ final class TripController {
             }
         }
 
-        MileageFuel totals = new MileageFuel(0.0, 0.0);
-        double maxKm = Double.NEGATIVE_INFINITY;
-        for (Trip trip : trips) {
-            totals = totals.plus(trip);
-            maxKm = Math.max(maxKm, trip.getKm());
-        }
-
-        double avgFuelPer100Km = totals.km() == 0.0
-                ? 0.0 : (totals.fuelLiters() / totals.km()) * 100.0;
-        if (trips.isEmpty()) {
-            maxKm = 0.0;
-        }
+        DoubleSummaryStatistics mileage = TripQueries.mileageStatistics(trips);
+        double totalKm = mileage.getSum();
+        double totalFuel = TripQueries.totalFuelLiters(trips);
+        double maxKm = mileage.getCount() == 0 ? 0.0 : mileage.getMax();
+        double avgFuelPer100Km = totalKm == 0.0 ? 0.0 : totalFuel / totalKm * 100.0;
 
         StringBuilder reportBuilder = new StringBuilder();
-        reportBuilder.append(String.format(Locale.ROOT, "Коректних записів: %d%n", trips.size()));
-        reportBuilder.append(String.format(Locale.ROOT, "Сумарний кілометраж: %.2f км%n", totals.km()));
+        reportBuilder.append(String.format(Locale.ROOT, "Коректних записів: %d%n", mileage.getCount()));
+        reportBuilder.append(String.format(Locale.ROOT, "Сумарний кілометраж: %.2f км%n", totalKm));
         reportBuilder.append(String.format(Locale.ROOT, "Середня витрата на 100 км: %.2f л/100км%n",
                 avgFuelPer100Km));
         reportBuilder.append(String.format(Locale.ROOT, "Найбільша поїздка: %.2f км%n", maxKm));
