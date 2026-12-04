@@ -114,20 +114,33 @@ enum і помилку файлу. Попередні тестові набор�
 
 Фактичний локальний результат: JAR запущено з версією `5.0.0`,
 попередній контрольний CSV повертає 5 коректних записів і 3 помилки.
-GitHub Actions на Ubuntu, Windows та macOS, публікація JAR-артефакта і
-посилання на зелений запуск оновлюються після коміта лабораторної №5.
+GitHub Actions перевіряє те саме змістовне ядро `test`, `verify` і `package`
+на Ubuntu, Windows та macOS і публікує виконувані JAR як артефакти.
 
-## 13. GitHub Issues і Pull Request
+## 13. GitHub Actions і Pull Request
 
-Номери Issue і PR лабораторної №5 заповнюються під час публікації змін.
-До цього звіт фіксує локальний стан поточної гілки без вигаданих посилань.
+Роботу лабораторної №5 відстежує [Issue #11](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/11).
+Зміни подано у [PR #12](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/12)
+із `Closes #11`. GitHub Actions run
+[№ 47362508896](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/47362508896)
+завершився успішно: перевірки `test`, `verify` і `package` пройшли на
+Ubuntu, Windows і macOS. JAR-файли завантажені як артефакти:
+[Ubuntu](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/47362508896/artifacts/15856126116),
+[Windows](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/47362508896/artifacts/15854422462)
+та
+[macOS](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/47362508896/artifacts/15854864084).
+Артефакти доступні до 4 березня 2027 року.
 
 | № GitHub Issue | Зміна | Перевірка |
 |---|---|---|
-| Очікується | Repository<T>, DataStorageException | локально: `RepositoryTest`, 3 тести |
-| Очікується | @CsvColumn, CsvExporter, CsvParser | локально: `CsvRoundTripTest`, 10 тестів |
-| Очікується | round-trip, README, REPORT, Javadoc | локально: `clean verify`, 56 тестів, 0 SpotBugs findings |
-| Очікується | release-артефакти й CI трьох ОС | очікується після коміта і PR |
+| [Issue #11](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/11) | Repository<T>, DataStorageException, @CsvColumn, CSV-експорт і round-trip | [PR #12](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/12); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/47362508896) |
+| [Issue #9](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/9) | Stream API запити, Optional-пошук, тести й документація для лабораторної № 4 | [PR #10](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/10); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/46275255471) |
+| [Issue #7](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/7) | Ієрархія `Trip`, підтипи, enum, рівність, тести й документація | [PR #8](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/8); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/41656580366) |
+| [Issue #5](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/5) | Лабораторна робота № 2 | [PR #6](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/6) |
+| [Issue #3](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/3) | Реалізація попередньої лабораторної роботи | [PR #4](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/4) |
+
+PR #12 ще відкритий. Після злиття Issue #11 закриється автоматично;
+після злиття потрібно перевірити CI основної гілки.
 
 ## 14. Порівняння стану
 
@@ -198,5 +211,6 @@ GitHub Actions на Ubuntu, Windows та macOS, публікація JAR-арт�
 
 Створений CSV стає окремим вхідним текстом для наступного програмного блоку:
 той блок читає той самий заголовок і порядок полів, перевіряє типи й відновлює
-поїздки. Після коміта залишиться оновити звіт фактичними посиланнями на зелений
-CI на Ubuntu, Windows і macOS, JAR-артефакт і Git-тег.
+поїздки. Зелений CI пройшов на Ubuntu, Windows і macOS, а JAR-артефакти
+збережені посиланнями у розділі 13. Після злиття PR потрібно додати Git-тег
+`v5.0.0` і перевірити CI основної гілки.
