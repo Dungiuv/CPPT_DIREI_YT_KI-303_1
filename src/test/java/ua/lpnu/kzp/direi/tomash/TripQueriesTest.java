@@ -141,15 +141,15 @@ class TripQueriesTest {
         Map<String, double[]> fuelAndMileageByVehicle = new LinkedHashMap<>();
         DoubleSummaryStatistics mileage = new DoubleSummaryStatistics();
         for (Trip trip : trips) {
-            if (trip.getKm() > 100.0) {
+            if (trip.getKilometers() > 100.0) {
                 filtered.add(trip);
             }
             uniqueNames.add(trip.getVehicle());
             double[] totals = fuelAndMileageByVehicle.computeIfAbsent(
                     trip.getVehicle(), ignored -> new double[2]);
-            totals[0] += trip.getKm();
+            totals[0] += trip.getKilometers();
             totals[1] += trip.getFuelLiters();
-            mileage.accept(trip.getKm());
+            mileage.accept(trip.getKilometers());
         }
 
         Map<String, Double> consumptionByVehicle = new LinkedHashMap<>();
@@ -158,7 +158,7 @@ class TripQueriesTest {
                         totals[0] == 0.0 ? 0.0 : totals[1] / totals[0] * 100.0));
 
         List<Trip> sortedTrips = new ArrayList<>(trips);
-        sortedTrips.sort(Comparator.comparingDouble(Trip::getKm)
+        sortedTrips.sort(Comparator.comparingDouble(Trip::getKilometers)
                 .reversed()
                 .thenComparing(Trip::getDate));
         List<Trip> topFive = sortedTrips.subList(0, Math.min(5, sortedTrips.size()));

@@ -17,12 +17,13 @@ public final class PassengerTrip extends Trip {
      *
      * @param vehicle назва транспортного засобу
      * @param driver ім'я водія
-     * @param km кілометраж поїздки
+     * @param kilometers кілометраж поїздки
      * @param fuelLiters фактично витрачене пальне в літрах
      * @param date дата поїздки
      */
-    public PassengerTrip(String vehicle, String driver, double km, double fuelLiters, LocalDate date) {
-        super(Trip.validatedState(vehicle, driver, km, fuelLiters, date));
+    public PassengerTrip(String vehicle, String driver, double kilometers,
+                         double fuelLiters, LocalDate date) {
+        super(Trip.validatedState(vehicle, driver, kilometers, fuelLiters, date));
     }
 
     /**
@@ -42,6 +43,6 @@ public final class PassengerTrip extends Trip {
      */
     @Override
     public double calculateNormativeFuelLiters() {
-        return getKm() * NORMATIVE_LITERS_PER_100_KM / 100.0;
+        return getKilometers() * NORMATIVE_LITERS_PER_100_KM / 100.0;
     }
 }

@@ -21,7 +21,7 @@ class TripTest {
 
         assertEquals("Toyota", trip.getVehicle());
         assertEquals("Driver A", trip.getDriver());
-        assertEquals(100.5, trip.getKm());
+        assertEquals(100.5, trip.getKilometers());
         assertEquals(8.25, trip.getFuelLiters());
         assertEquals(date, trip.getDate());
     }
@@ -57,7 +57,7 @@ class TripTest {
     void constructorAcceptsZeroMetrics() {
         Trip trip = new PassengerTrip("Car", "Driver A", 0.0, 0.0, LocalDate.parse("2026-09-28"));
 
-        assertEquals(0.0, trip.getKm());
+        assertEquals(0.0, trip.getKilometers());
         assertEquals(0.0, trip.getFuelLiters());
     }
 
@@ -84,7 +84,7 @@ class TripTest {
         assertEquals(PassengerTrip.class, trip.getClass());
         assertEquals("Toyota", trip.getVehicle());
         assertEquals("Driver A", trip.getDriver());
-        assertEquals(100.0, trip.getKm());
+        assertEquals(100.0, trip.getKilometers());
         assertEquals(8.0, trip.getFuelLiters());
         assertEquals(LocalDate.parse("2026-09-28"), trip.getDate());
     }
@@ -146,7 +146,7 @@ class TripTest {
 
         assertEquals(new MileageFuel(150.0, 15.0), totals);
         assertNotEquals(new MileageFuel(150.0, 14.0), totals);
-        assertEquals(150.0, totals.km());
+        assertEquals(150.0, totals.kilometers());
         assertEquals(15.0, totals.fuelLiters());
     }
 

@@ -67,7 +67,7 @@ final class TripController {
      */
     static String buildReport(List<String> lines) {
         List<String> errors = new ArrayList<>();
-        List<Trip> trips = new ArrayList<>();
+        Repository<Trip> repository = new Repository<>();
 
         for (int index = 0; index < lines.size(); index++) {
             String line = lines.get(index);
@@ -76,12 +76,13 @@ final class TripController {
             }
 
             try {
-                trips.add(Trip.fromCsv(line));
+                repository.add(Trip.fromCsv(line));
             } catch (IllegalArgumentException exception) {
                 errors.add("Рядок %d: %s".formatted(index + 1, exception.getMessage()));
             }
         }
 
+        List<Trip> trips = repository.all();
         DoubleSummaryStatistics mileage = TripQueries.mileageStatistics(trips);
         double totalKm = mileage.getSum();
         double totalFuel = TripQueries.totalFuelLiters(trips);

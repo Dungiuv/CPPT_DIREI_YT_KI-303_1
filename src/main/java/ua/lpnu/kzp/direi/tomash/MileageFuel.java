@@ -5,10 +5,10 @@ import java.util.Objects;
 /**
  * Зберігає незмінні підсумкові значення кілометражу та витрати пального.
  *
- * @param km сумарний кілометраж
+ * @param kilometers сумарний кілометраж
  * @param fuelLiters сумарна кількість витраченого пального
  */
-public record MileageFuel(double km, double fuelLiters) {
+public record MileageFuel(double kilometers, double fuelLiters) {
     /**
      * Повертає нову пару підсумків, доповнену показниками поїздки.
      *
@@ -18,6 +18,7 @@ public record MileageFuel(double km, double fuelLiters) {
      */
     public MileageFuel plus(Trip trip) {
         Objects.requireNonNull(trip, "Поїздка не може бути null");
-        return new MileageFuel(km + trip.getKm(), fuelLiters + trip.getFuelLiters());
+        return new MileageFuel(kilometers + trip.getKilometers(),
+                fuelLiters + trip.getFuelLiters());
     }
 }
