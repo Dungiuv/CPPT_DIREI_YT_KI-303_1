@@ -22,7 +22,7 @@ public final class TripQueries {
 
     /** Orders longer trips first and earlier dates first when distances tie. */
     private static final Comparator<Trip> TOP_TRIP_ORDER =
-            Comparator.comparingDouble(Trip::getKm)
+            Comparator.comparingDouble(Trip::getKilometers)
                     .reversed()
                     .thenComparing(Trip::getDate);
 
@@ -39,7 +39,7 @@ public final class TripQueries {
      */
     public static List<Trip> tripsOver100Km(List<Trip> trips) {
         return stream(trips)
-                .filter(trip -> trip.getKm() > DISTANCE_THRESHOLD_KM)
+                .filter(trip -> trip.getKilometers() > DISTANCE_THRESHOLD_KM)
                 .toList();
     }
 
@@ -73,7 +73,7 @@ public final class TripQueries {
                 .collect(Collectors.groupingBy(
                         Trip::getVehicle,
                         Collectors.teeing(
-                                Collectors.summingDouble(Trip::getKm),
+                                Collectors.summingDouble(Trip::getKilometers),
                                 Collectors.summingDouble(Trip::getFuelLiters),
                                 (totalKm, totalFuel) -> totalKm == 0.0
                                         ? 0.0 : totalFuel / totalKm * 100.0)));
@@ -92,7 +92,7 @@ public final class TripQueries {
      */
     public static DoubleSummaryStatistics mileageStatistics(List<Trip> trips) {
         return stream(trips)
-                .collect(Collectors.summarizingDouble(Trip::getKm));
+                .collect(Collectors.summarizingDouble(Trip::getKilometers));
     }
 
     /**
