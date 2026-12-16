@@ -302,8 +302,8 @@ GitHub Actions run
 (збірка № 42) завершився успішно: jobs `verify (ubuntu-latest)`,
 `verify (windows-latest)` і `verify (macos-latest)` пройшли pytest, ruff,
 збірку й встановлення wheel та запуск CLI. Wheel-файли завантажені як
-артефакти: [Ubuntu](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/job/153730760568), [Windows](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/job/153730761764) та
-[macOS](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/job/153730757671). Артефакти доступні до 16 березня 2027 року.
+артефакти: [Ubuntu](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/artifacts/17041200512), [Windows](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/artifacts/17039197522) та
+[macOS](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/artifacts/17041355492). Артефакти доступні до 16 березня 2027 року.
 
 ## 13. GitHub Issues і Pull Request
 
@@ -316,8 +316,8 @@ GitHub Actions run
 |---|---|---|
 | [Issue #13](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/13) | Завантаження й перетворення CSV, аналіз, звіт, CLI, тести, ruff, wheel, CI, README і REPORT | [PR #14](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/14); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959) |
 
-PR #14 ще відкритий. Після злиття Issue #13 закриється автоматично; на коміт
-злиття ставиться Git-тег `v6.0.0`, після чого потрібно перевірити CI тега.
+PR #14 злито в `python`, Issue #13 закрито автоматично. На коміт злиття
+поставлено анотований Git-тег [`v6.0.0`](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/releases/tag/v6.0.0).
 
 ## 14. Академічна доброчесність
 
@@ -401,5 +401,4 @@ PR #14 ще відкритий. Після злиття Issue #13 закриєт
 наступної роботи: записи-словники можна буде перенести на класи з
 `@property`, `@dataclass` і спеціальними методами без зміни формату CSV і
 звіту. Зелений CI пройшов на Ubuntu, Windows і macOS, а wheel-артефакти
-збережені посиланнями в розділі 12. Після злиття PR потрібно додати Git-тег
-`v6.0.0` і перевірити CI тега.
+збережені посиланнями в розділі 12. Версію позначено Git-тегом `v6.0.0`.
