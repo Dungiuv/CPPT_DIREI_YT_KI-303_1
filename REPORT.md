@@ -297,19 +297,27 @@ pytest, `ruff check`, `ruff format --check`, збірка wheel, встанов�
 завантаження wheel як артефакта `wheel-<ОС>-<номер збірки>`. Для тега CI
 перевіряє, що версія в тегу дорівнює версії в `pyproject.toml`.
 
-Результати GitHub Actions на Ubuntu, Windows та macOS, посилання на зелений
-запуск і wheel-артефакти оновлюються після коміта лабораторної № 6.
+GitHub Actions run
+[№ 49884500959](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959)
+(збірка № 42) завершився успішно: jobs `verify (ubuntu-latest)`,
+`verify (windows-latest)` і `verify (macos-latest)` пройшли pytest, ruff,
+збірку й встановлення wheel та запуск CLI. Wheel-файли завантажені як
+артефакти: [Ubuntu](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/job/153730760568), [Windows](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/job/153730761764) та
+[macOS](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/job/153730757671). Артефакти доступні до 16 березня 2027 року.
 
 ## 13. GitHub Issues і Pull Request
 
-Номер Issue і PR лабораторної № 6 заповнюється під час публікації змін.
-До цього звіт фіксує локальний стан поточної гілки без вигаданих посилань.
-Python-роботи ведуться в основній гілці `python`; зміни лабораторної № 6
-виконано в гілці `lab-06-python-csv`.
+Роботу лабораторної № 6 відстежує [Issue #13](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/13).
+Зміни подано у [PR #14](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/14)
+із `Closes #13`. Python-роботи ведуться в основній гілці `python`; зміни
+лабораторної № 6 виконано в гілці `lab-06-python-csv`.
 
 | № GitHub Issue | Зміна | Перевірка |
 |---|---|---|
-| Очікується | Завантаження й перетворення CSV, аналіз, звіт, CLI, тести, ruff, wheel, CI, README і REPORT | локально: 51 тест pytest, `ruff check`, `ruff format --check`, wheel у чистому середовищі; CI очікується після коміта і PR |
+| [Issue #13](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/13) | Завантаження й перетворення CSV, аналіз, звіт, CLI, тести, ruff, wheel, CI, README і REPORT | [PR #14](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/14); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959) |
+
+PR #14 ще відкритий. Після злиття Issue #13 закриється автоматично; на коміт
+злиття ставиться Git-тег `v6.0.0`, після чого потрібно перевірити CI тега.
 
 ## 14. Академічна доброчесність
 
@@ -392,5 +400,6 @@ Python-роботи ведуться в основній гілці `python`; з
 Модулі `loader`, `analysis`, `reporting` і `cli`, тести й CI стануть основою
 наступної роботи: записи-словники можна буде перенести на класи з
 `@property`, `@dataclass` і спеціальними методами без зміни формату CSV і
-звіту. Після коміта залишиться оновити звіт фактичними посиланнями на
-зелений CI на Ubuntu, Windows і macOS, wheel-артефакт і Git-тег `v6.0.0`.
+звіту. Зелений CI пройшов на Ubuntu, Windows і macOS, а wheel-артефакти
+збережені посиланнями в розділі 12. Після злиття PR потрібно додати Git-тег
+`v6.0.0` і перевірити CI тега.
