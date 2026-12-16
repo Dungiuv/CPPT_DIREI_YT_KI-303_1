@@ -32,13 +32,17 @@ def _number(row: dict[str, str], field: str, row_number: int) -> float:
 
 
 def _date(row: dict[str, str], row_number: int) -> date:
-    """Перетворює поле date з формату YYYY-MM-DD."""
+    """Перетворює поле date строго з формату YYYY-MM-DD."""
+    value = row["date"].strip()
+    message = f"Рядок {row_number}: поле date має бути датою у форматі YYYY-MM-DD"
     try:
-        return date.fromisoformat(row["date"].strip())
+        parsed = date.fromisoformat(value)
     except ValueError as error:
-        raise DataError(
-            f"Рядок {row_number}: поле date має бути датою у форматі YYYY-MM-DD"
-        ) from error
+        raise DataError(message) from error
+    # fromisoformat приймає й 20260911 чи 2026-W37-4, тому формат звіряється окремо.
+    if parsed.isoformat() != value:
+        raise DataError(message)
+    return parsed
 
 
 def load_records(path: Path) -> list[Record]:
