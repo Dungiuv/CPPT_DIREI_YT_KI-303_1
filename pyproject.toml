@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kzp-labs"
+version = "6.0.0"
+description = "Vehicle fleet CSV report for CPPT laboratory works, variant 7"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "ruff==0.16.3", "build==1.5.0"]
+
+[project.scripts]
+kzp-labs = "kzp_labs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = ["build", "dist", ".venv", ".venv-*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
