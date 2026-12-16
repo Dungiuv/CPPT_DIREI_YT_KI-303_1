@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .analysis import make_summary
 from .errors import DataError
-from .loader import load_records
+from .loader import load_trips
 from .reporting import format_report, write_report
 
 DISTRIBUTION = "kzp-labs"
@@ -51,6 +51,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("input_csv", type=Path, help="вхідний CSV-файл (UTF-8)")
     parser.add_argument("output_report", type=Path, help="вихідний текстовий звіт")
+    parser.add_argument(
+        "--fuel-need",
+        action="store_true",
+        help="додати до звіту потребу в пальному за авто з коефіцієнтом навантаження",
+    )
     parser.add_argument("--version", action="version", version=f"%(prog)s {package_version()}")
     return parser
 
@@ -63,21 +68,21 @@ def main(argv: list[str] | None = None) -> int:
         # Перевірка до читання й запису: звіт не може перезаписати вхідний CSV.
         if _same_file(args.input_csv, args.output_report):
             raise DataError("вихідний файл має відрізнятися від вхідного CSV")
-        records = load_records(args.input_csv)
+        trips = load_trips(args.input_csv)
         summary = make_summary(
-            records,
+            trips,
             "kilometers",
             "fuel_liters",
             kilometers="Загальна дистанція, км",
             fuel_liters="Витрачено пального, л",
         )
-        write_report(args.output_report, format_report(summary))
+        write_report(args.output_report, format_report(summary, fuel_need=args.fuel_need))
     except DataError as error:
         print(f"Помилка даних: {error}", file=sys.stderr)
         return 2
     print(f"Звіт записано: {args.output_report}")
-    print(f"Записів у CSV: {summary['source_count']}")
-    print(f"Відібрано поїздок: {summary['count']}")
+    print(f"Записів у CSV: {summary.source_count}")
+    print(f"Відібрано поїздок: {summary.count}")
     return 0
 
 

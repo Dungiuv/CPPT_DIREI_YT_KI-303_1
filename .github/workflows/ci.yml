@@ -70,6 +70,26 @@ jobs:
       - name: Run installed CLI report
         run: python -m kzp_labs.cli data/input.csv reports/ci-summary.txt
 
+      - name: Run installed CLI report with fuel need
+        run: python -m kzp_labs.cli --fuel-need data/input.csv reports/ci-fuel-need.txt
+
+      - name: Compare reports with expected text
+        run: >-
+          python -c "import filecmp, sys;
+          pairs = [('reports/ci-summary.txt', 'data/expected_report.txt'),
+          ('reports/ci-fuel-need.txt', 'data/expected_report_fuel_need.txt')];
+          bad = [out for out, expected in pairs if not filecmp.cmp(out, expected, shallow=False)];
+          print('Mismatch: ' + ', '.join(bad) if bad else 'Reports match expected text');
+          sys.exit(1 if bad else 0)"
+
+      - name: Run installed CLI on invalid CSV
+        run: >-
+          python -c "import subprocess, sys;
+          code = subprocess.call([sys.executable, '-m', 'kzp_labs.cli',
+          'data/invalid.csv', 'reports/ci-invalid.txt']);
+          print('Exit code for invalid CSV:', code);
+          sys.exit(0 if code == 2 else 1)"
+
       - name: Upload wheel
         if: ${{ success() }}
         uses: actions/upload-artifact@v4
