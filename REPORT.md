@@ -30,7 +30,7 @@ vehicle,driver,date,kilometers,fuel_liters
 |---|---|---|---|
 | `vehicle` | текст | `str` | непорожнє, пробіли на краях обрізаються |
 | `driver` | текст | `str` | непорожнє, пробіли на краях обрізаються |
-| `date` | `YYYY-MM-DD` | `datetime.date` | коректна дата ISO |
+| `date` | `YYYY-MM-DD` | `datetime.date` | дата саме у форматі `YYYY-MM-DD`; `20260911` і `2026-W37-4` відхиляються |
 | `kilometers` | десяткове число | `float` | скінченне, невід'ємне |
 | `fuel_liters` | десяткове число | `float` | скінченне, невід'ємне |
 
@@ -224,11 +224,11 @@ summary = make_summary(
 
 ## 10. Тестування
 
-Поточний набір: 51 тест, 0 помилок і 0 пропусків.
+Поточний набір: 54 тести, 0 помилок і 0 пропусків.
 
 | Файл | Тестів | Що перевіряє |
 |---|---|---|
-| `test_loader.py` | 26 | типи полів і текст із комою; обрізання пробілів; порожній файл і лише заголовок; відсутній, зайвий і переставлений стовпець; відсутнє й зайве значення; хибні дати, числа, `nan`, `inf`, від'ємні значення; нулі; текст після лапки й незакрита лапка; фізичний номер рядка; відсутній файл і не-UTF-8 |
+| `test_loader.py` | 29 | типи полів і текст із комою; обрізання пробілів; порожній файл і лише заголовок; відсутній, зайвий і переставлений стовпець; відсутнє й зайве значення; хибні дати, зокрема `20260911` і `2026-W37-4`, хибні числа й порожня числова клітинка, `nan`, `inf`, від'ємні значення; нулі; текст після лапки й незакрита лапка; фізичний номер рядка; відсутній файл і не-UTF-8 |
 | `test_analysis.py` | 11 | межа 100 км; дублікат водія; суми за авто й порядок ключів; витрата при 0 км; підсумок для `data/input.csv`; порожній вхід і порожній відбір; `*metrics`, типовий параметр і `**labels`; невідома метрика й зайвий підпис; незмінність вхідного списку |
 | `test_reporting.py` | 4 | повний текст звіту; формулювання порожнього відбору; запис у UTF-8 зі створенням каталогу; помилка запису |
 | `test_cli.py` | 10 | код 0, текст звіту, stdout і незмінність CSV; код 2 і відсутність звіту для пошкодженого CSV; той самий шлях, шлях через `..` і symlink; `--version` з метаданими й без них; `--help`; відсутні аргументи |
@@ -247,8 +247,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
 python -m pytest
-ruff check .
-ruff format --check .
+python -m ruff check .
+python -m ruff format --check .
 python -m build --wheel
 ```
 
@@ -290,20 +290,22 @@ python -m venv .venv-wheel
 ## 12. GitHub Actions
 
 Workflow `.github/workflows/ci.yml` запускається для Pull Request у `python`,
-push і тегів `v*.*.*`. Матриця: `ubuntu-latest`, `windows-latest`,
-`macos-latest`, Python 3.12. Кроки: встановлення пакета з dev-залежностями,
+push у `python` і тегів `v*.*.*`. Матриця: `ubuntu-latest`, `windows-latest`,
+`macos-latest`, Python 3.11 — мінімальна версія з `requires-python`;
+використано `actions/checkout@v5` і `actions/setup-python@v6`, а всі команди
+запускаються через `python -m`. Кроки: встановлення пакета з dev-залежностями,
 pytest, `ruff check`, `ruff format --check`, збірка wheel, встановлення
 зібраного wheel, запуск CLI з `--version` і на `data/input.csv`,
-завантаження wheel як артефакта `wheel-<ОС>-<номер збірки>`. Для тега CI
+завантаження wheel як артефакта `wheel-<ОС>-py<версія Python>-<номер збірки>`. Для тега CI
 перевіряє, що версія в тегу дорівнює версії в `pyproject.toml`.
 
 GitHub Actions run
-[№ 49884500959](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959)
-(збірка № 42) завершився успішно: jobs `verify (ubuntu-latest)`,
-`verify (windows-latest)` і `verify (macos-latest)` пройшли pytest, ruff,
+[№ 49901533504](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49901533504)
+завершився успішно: jobs `Verify on ubuntu-latest`,
+`Verify on windows-latest` і `Verify on macos-latest` пройшли ruff, pytest,
 збірку й встановлення wheel та запуск CLI. Wheel-файли завантажені як
-артефакти: [Ubuntu](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/artifacts/17041200512), [Windows](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/artifacts/17039197522) та
-[macOS](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959/artifacts/17041355492). Артефакти доступні до 16 березня 2027 року.
+артефакти: [Ubuntu](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49901533504/artifacts/17047462537), [Windows](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49901533504/artifacts/17047755988) та
+[macOS](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49901533504/artifacts/17052682385). Артефакти доступні до 16 березня 2027 року.
 
 ## 13. GitHub Issues і Pull Request
 
@@ -315,9 +317,11 @@ GitHub Actions run
 | № GitHub Issue | Зміна | Перевірка |
 |---|---|---|
 | [Issue #13](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/13) | Завантаження й перетворення CSV, аналіз, звіт, CLI, тести, ruff, wheel, CI, README і REPORT | [PR #14](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/14); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49884500959) |
+| [Issue #13](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/13) | Строга перевірка дати, нові тести, CI за гайдом GitHub Actions, badge і організація репозиторію в README | [PR #15](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/15); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49901533504) |
 
-PR #14 злито в `python`, Issue #13 закрито автоматично. На коміт злиття
-поставлено анотований Git-тег [`v6.0.0`](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/releases/tag/v6.0.0).
+PR #14 і PR #15 злито в `python`, Issue #13 закрито автоматично. Анотований
+Git-тег [`v6.0.0`](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/releases/tag/v6.0.0) стоїть на остаточному коміті
+лабораторної № 6 у гілці `python`.
 
 ## 14. Академічна доброчесність
 
@@ -395,7 +399,8 @@ PR #14 злито в `python`, Issue #13 закрито автоматично. 
 типізовані записи, а помилки містять номер рядка й першопричину. Аналіз
 використовує список, словник, множину та comprehensions, функцію з `*args`,
 `**kwargs` і типовим параметром. Звіт записується детерміновано через `with`
-у UTF-8. 51 тест pytest, ruff і wheel у чистому середовищі пройшли локально.
+у UTF-8. 54 тести pytest, ruff і wheel у чистому середовищі пройшли локально
+й у CI на Ubuntu, Windows і macOS.
 
 Модулі `loader`, `analysis`, `reporting` і `cli`, тести й CI стануть основою
 наступної роботи: записи-словники можна буде перенести на класи з
