@@ -1,0 +1,7 @@
+vehicle,driver,date,kilometers,fuel_liters,trip_type
+Renault Kangoo,Любка Е.М.,2026-10-01,0,0,cargo
+Toyota Camry,Гайдуляк М.І.,2026-10-02,100,6,passenger
+Toyota Camry,Гайдуляк М.І.,2026-10-03,100.01,6,passenger
+Volvo FH,Коваленко І.П.,2026-10-04,500,30,cargo
+Volvo FH,Коваленко І.П.,2026-10-04,500,30,cargo
+Volvo FH,Коваленко І.П.,2026-10-04,500,30,passenger

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kzp-labs"
-version = "6.0.0"
+version = "7.0.0"
 description = "Vehicle fleet CSV report for CPPT laboratory works, variant 7"
 requires-python = ">=3.11"
 dependencies = []

@@ -3,26 +3,35 @@
 from pathlib import Path
 
 from .errors import DataError
+from .models import ReportSummary
 
 
-def format_report(summary: dict[str, object]) -> str:
-    """Форматує підсумок у детермінований текстовий звіт."""
+def _by_vehicle_lines(values: tuple[tuple[str, float], ...]) -> list[str]:
+    """Форматує суми за авто або рядок про відсутність записів."""
+    if not values:
+        return ["  немає записів"]
+    return [f"  {vehicle}: {value:.2f}" for vehicle, value in values]
+
+
+def format_report(summary: ReportSummary, *, fuel_need: bool = False) -> str:
+    """Форматує підсумок у детермінований звіт; fuel_need додає блок потреби в пальному."""
     lines = [
         "Звіт автопарку",
-        f"Записів у CSV: {summary['source_count']}",
-        f"Умова відбору: kilometers > {summary['min_kilometers']:.2f}",
-        f"Відібрано поїздок: {summary['count']}",
+        f"Записів у CSV: {summary.source_count}",
+        f"Умова відбору: kilometers > {summary.min_kilometers:.2f}",
+        f"Відібрано поїздок: {summary.count}",
         "Кілометри за авто:",
+        *_by_vehicle_lines(summary.kilometers_by_vehicle),
     ]
-    by_vehicle = summary["kilometers_by_vehicle"]
-    if by_vehicle:
-        lines += [f"  {vehicle}: {km:.2f}" for vehicle, km in by_vehicle.items()]
-    else:
-        lines.append("  немає записів")
-    drivers = sorted(summary["drivers"])
+    drivers = sorted(summary.drivers)
     lines.append(f"Водії ({len(drivers)}): {', '.join(drivers) or 'немає'}")
-    lines += [f"{label}: {value:.2f}" for label, value in summary["metrics"].items()]
-    lines.append(f"Середня витрата, л/100 км: {summary['fuel_per_100_km']:.2f}")
+    lines += [f"{label}: {value:.2f}" for label, value in summary.metrics]
+    lines.append(f"Середня витрата, л/100 км: {summary.fuel_per_100_km:.2f}")
+    # Без прапорця текст збігається зі звітом попередньої роботи рядок у рядок.
+    if fuel_need:
+        lines.append("Потреба в пальному за авто, л:")
+        lines += _by_vehicle_lines(summary.fuel_need_by_vehicle)
+        lines.append(f"Загальна потреба в пальному, л: {summary.total_fuel_need:.2f}")
     return "\n".join(lines) + "\n"
 
 

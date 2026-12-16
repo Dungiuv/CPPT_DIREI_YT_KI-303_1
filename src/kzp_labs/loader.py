@@ -1,34 +1,24 @@
-"""Читання CSV поїздок автопарку та перетворення полів на типізовані значення."""
+"""Читання CSV поїздок автопарку й перетворення рядків на об'єкти підтипів Trip."""
 
 import csv
-import math
 from datetime import date
 from pathlib import Path
 
 from .errors import DataError
+from .models import CargoTrip, PassengerTrip, Trip
 
-FIELDS = ("vehicle", "driver", "date", "kilometers", "fuel_liters")
+FIELDS = ("vehicle", "driver", "date", "kilometers", "fuel_liters", "trip_type")
 
-Record = dict[str, object]
-
-
-def _text(row: dict[str, str], field: str, row_number: int) -> str:
-    """Повертає непорожнє текстове поле без зайвих пробілів."""
-    value = row[field].strip()
-    if not value:
-        raise DataError(f"Рядок {row_number}: поле {field} не може бути порожнім")
-    return value
+# Підтип береться лише з явного стовпця trip_type, а не вгадується з назви авто.
+TRIP_TYPES: dict[str, type[Trip]] = {cls.KIND: cls for cls in (PassengerTrip, CargoTrip)}
 
 
 def _number(row: dict[str, str], field: str, row_number: int) -> float:
-    """Перетворює поле на скінченне невід'ємне число."""
+    """Перетворює текст поля на число; діапазон перевіряє setter моделі."""
     try:
-        value = float(row[field])
+        return float(row[field])
     except ValueError as error:
         raise DataError(f"Рядок {row_number}: поле {field} має бути числом") from error
-    if not math.isfinite(value) or value < 0:
-        raise DataError(f"Рядок {row_number}: поле {field} має бути скінченним невід'ємним числом")
-    return value
 
 
 def _date(row: dict[str, str], row_number: int) -> date:
@@ -45,8 +35,24 @@ def _date(row: dict[str, str], row_number: int) -> date:
     return parsed
 
 
-def load_records(path: Path) -> list[Record]:
-    """Читає UTF-8 CSV і повертає список записів із типізованими полями."""
+def build_trip(row: dict[str, str], row_number: int) -> Trip:
+    """Створює підтип поїздки за полем trip_type; перевірки значень виконує модель."""
+    trip_class = TRIP_TYPES.get(row["trip_type"].strip())
+    if trip_class is None:
+        allowed = " або ".join(TRIP_TYPES)
+        raise DataError(f"Рядок {row_number}: поле trip_type має бути {allowed}")
+    # Текст перетворюється до виклику конструктора, щоб DataError не обгорталася вдруге.
+    trip_date = _date(row, row_number)
+    kilometers = _number(row, "kilometers", row_number)
+    fuel_liters = _number(row, "fuel_liters", row_number)
+    try:
+        return trip_class(row["vehicle"], row["driver"], trip_date, kilometers, fuel_liters)
+    except ValueError as error:
+        raise DataError(f"Рядок {row_number}: {error}") from error
+
+
+def load_trips(path: Path) -> list[Trip]:
+    """Читає UTF-8 CSV і повертає список поїздок у порядку рядків файлу."""
     try:
         # newline="" передає модулю csv обробку переносів рядка, зокрема всередині лапок.
         with path.open("r", encoding="utf-8", newline="") as source:
@@ -56,7 +62,7 @@ def load_records(path: Path) -> list[Record]:
                 return []
             if tuple(reader.fieldnames) != FIELDS:
                 raise DataError("Некоректний заголовок CSV: очікується " + ",".join(FIELDS))
-            records: list[Record] = []
+            trips: list[Trip] = []
             for row in reader:
                 # line_num - фізичний рядок файлу, правильний і після полів із переносом.
                 row_number = reader.line_num
@@ -65,16 +71,8 @@ def load_records(path: Path) -> list[Record]:
                     raise DataError(
                         f"Рядок {row_number}: кількість значень не відповідає заголовку"
                     )
-                records.append(
-                    {
-                        "vehicle": _text(row, "vehicle", row_number),
-                        "driver": _text(row, "driver", row_number),
-                        "date": _date(row, row_number),
-                        "kilometers": _number(row, "kilometers", row_number),
-                        "fuel_liters": _number(row, "fuel_liters", row_number),
-                    }
-                )
-            return records
+                trips.append(build_trip(row, row_number))
+            return trips
     except UnicodeDecodeError as error:
         raise DataError(f"CSV-файл не є коректним UTF-8: {path}") from error
     except csv.Error as error:

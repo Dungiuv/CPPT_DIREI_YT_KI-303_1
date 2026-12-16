@@ -51,7 +51,7 @@ def test_bad_csv_returns_2_without_report(
     """Перевіряє код 2, stderr і відсутність звіту для пошкодженого CSV."""
     source = tmp_path / "bad.csv"
     source.write_text(
-        "vehicle,driver,date,kilometers,fuel_liters\nVolvo,Іван,2026-09-10,abc,1\n",
+        "vehicle,driver,date,kilometers,fuel_liters,trip_type\nVolvo,Іван,2026-09-10,abc,1,cargo\n",
         encoding="utf-8",
     )
     output = tmp_path / "summary.txt"
@@ -59,6 +59,25 @@ def test_bad_csv_returns_2_without_report(
     assert main([str(source), str(output)]) == 2
 
     assert "Помилка даних: Рядок 2: поле kilometers" in capsys.readouterr().err
+    assert not output.exists()
+
+
+def test_fuel_need_flag_adds_block(tmp_path: Path) -> None:
+    """Перевіряє, що --fuel-need додає до звіту потребу в пальному за авто."""
+    output = tmp_path / "summary.txt"
+
+    assert main(["--fuel-need", str(DATA / "input.csv"), str(output)]) == 0
+
+    assert output.read_bytes() == (DATA / "expected_report_fuel_need.txt").read_bytes()
+
+
+def test_invalid_sample_returns_2(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Перевіряє помилковий рядок data/invalid.csv: код 2, номер рядка, звіту немає."""
+    output = tmp_path / "summary.txt"
+
+    assert main([str(DATA / "invalid.csv"), str(output)]) == 2
+
+    assert "Помилка даних: Рядок 3: поле kilometers" in capsys.readouterr().err
     assert not output.exists()
 
 
@@ -122,7 +141,9 @@ def test_help_returns_0(capsys: pytest.CaptureFixture[str]) -> None:
         main(["--help"])
 
     assert info.value.code == 0
-    assert "input_csv" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "input_csv" in out
+    assert "--fuel-need" in out
 
 
 @pytest.mark.parametrize("argv", [[], ["data/input.csv"]])
