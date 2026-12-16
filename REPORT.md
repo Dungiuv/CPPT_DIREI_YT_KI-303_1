@@ -286,18 +286,29 @@ pytest, збірка wheel, встановлення зібраного wheel, �
 завантаження wheel як артефакта `wheel-<ОС>-py<версія Python>-<номер збірки>`.
 Для тега CI перевіряє, що версія в тегу дорівнює версії в `pyproject.toml`.
 
-Посилання на успішний запуск CI та wheel-артефакти Ubuntu, Windows і macOS
-буде додано після першого запуску GitHub Actions для цієї роботи.
+GitHub Actions run
+[№ 49930793799?pr=18](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49930793799?pr=18)
+завершився успішно: jobs `Verify on ubuntu-latest`,
+`Verify on windows-latest` і `Verify on macos-latest` пройшли ruff, pytest,
+збірку й встановлення wheel, запуск CLI, звірку звітів з очікуваними
+текстами й перевірку коду 2 для `data/invalid.csv`. Wheel-файли завантажені
+як артефакти: [Ubuntu](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49930793799/artifacts/17058939420), [Windows](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49930793799/artifacts/17060184459) та
+[macOS](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49930793799/artifacts/17060371462). Приклад вихідного звіту — [`data/expected_report.txt`](data/expected_report.txt).
 
 ## 10. GitHub Issues і Pull Request
 
-Python-роботи ведуться в основній гілці `python`; зміни лабораторної № 7
-виконано в гілці `lab-07-python-oop`. Номери Issue, Pull Request і посилання
-на перевірки буде додано після їх створення.
+Роботу лабораторної № 7 відстежує [Issue #17](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/17).
+Зміни подано у [PR #18](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/18) із `Closes #17`. Python-роботи
+ведуться в основній гілці `python`; зміни лабораторної № 7 виконано в гілці
+`lab-07-python-oop`.
 
 | № GitHub Issue | Зміна | Перевірка |
 |---|---|---|
-| — | Об'єктна модель поїздок, підтипи, протокол, frozen-підсумок, loader, тести, CI, README і REPORT | — |
+| [Issue #17](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/17) | Об'єктна модель поїздок, підтипи, протокол, frozen-підсумок, loader, тести, CI, README і REPORT | [PR #18](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/18); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49930793799?pr=18) |
+
+PR #18 злито в `python`, Issue #17 закрито автоматично. Анотований
+Git-тег [`v7.0.0`](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/releases/tag/v7.0.0) стоїть на коміті злиття
+лабораторної № 7 у гілці `python`.
 
 ## 11. Академічна доброчесність
 
@@ -380,7 +391,7 @@ Python-роботи ведуться в основній гілці `python`; з
 назви авто. Підсумок став незмінним `ReportSummary`. Типовий звіт побайтно
 збігається зі звітом попередньої роботи, а підсумок варіанта доступний через
 `--fuel-need`. 105 тестів pytest, ruff і wheel у чистому середовищі пройшли
-локально.
+локально й у CI на Ubuntu, Windows і macOS.
 
 Об'єктна модель, спільний протокол і незмінний підсумок стануть основою
 наступної роботи: до поїздок можна додати власне збереження, контекстні
