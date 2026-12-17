@@ -68,6 +68,16 @@ ReportSummary(source_count=8, min_kilometers=100.0, count=6,
 пасажирську 28.09, а тест перевіряє, що `Toyota Camry` з `cargo` стає
 `CargoTrip`.
 
+Вимога 1 просить зберегти поля CSV. П'ять полів роботи № 6, їхній порядок і
+правила не змінилися, але додано шостий стовпець `trip_type`. Серед полів
+варіанта немає жодного, з якого можна визначити підтип поїздки, а вгадувати
+його за назвою авто неправильно: `Mercedes Sprinter` має і вантажну, і
+пасажирську поїздку. Приклад у методичних вказівках так само обирає підтип за
+окремим полем `kind`. Тому CSV роботи № 6 новий loader відхиляє з
+повідомленням «Некоректний заголовок CSV», а його дані збережено як
+`data/lab06_input.csv`: тест підтверджує, що рядки `data/input.csv` без
+`trip_type` збігаються з ним, а звіт — зі звітом роботи № 6.
+
 ## 3. Модель
 
 `Trip` — абстрактний базовий клас (`abc.ABC`); створити екземпляр без підтипу
@@ -124,8 +134,11 @@ setter-перевірки, підтипи й абстрактний метод.
 числа, тому використано навчальні коефіцієнти: пасажири й багаж збільшують
 потребу на 10 %, вантаж — на 30 %. `Trip.fuel_need()` — абстрактний метод із
 базовою частиною (фактично витрачене пальне); підтип отримує її через
-`super().fuel_need()` і множить на свій коефіцієнт. Новий підтип додає власну
-формулу без змін в analysis.
+`super().fuel_need()` і множить на свій коефіцієнт. Отже, `fuel_need()` — це
+норма пального на такий самий рейс із запасом на навантаження. Метод позначено
+`@abstractmethod`, хоча він має тіло: так `Trip` не можна створити без підтипу,
+а кожен підтип зобов'язаний явно визначити свою формулу, не дублюючи базову
+частину. Новий підтип додає власну формулу без змін в analysis.
 
 `FuelTrip` — `typing.Protocol` із властивостями `vehicle`, `driver`,
 `kilometers`, `fuel_liters` і методом `fuel_need()`. Функції `analysis.py`
@@ -133,6 +146,10 @@ setter-перевірки, підтипи й абстрактний метод.
 Тест передає в `make_summary` клас `RentedTrip`, який не наслідує `Trip`, і
 отримує коректний підсумок. Інший тест перевіряє, що в коді `analysis.py`
 немає `isinstance`, `type(` і назв підтипів.
+
+Протокол описує спільний інтерфейс і властивостями, і методом — це перша
+частина завдання із зірочкою. Друга частина, власний контекстний менеджер для
+звіту, не виконувалася.
 
 Підтип обирається один раз — у `loader.py`, словником
 `TRIP_TYPES = {"passenger": PassengerTrip, "cargo": CargoTrip}`. Після цього
@@ -287,7 +304,7 @@ pytest, збірка wheel, встановлення зібраного wheel, �
 Для тега CI перевіряє, що версія в тегу дорівнює версії в `pyproject.toml`.
 
 GitHub Actions run
-[№ 49930793799?pr=18](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49930793799?pr=18)
+[№ 49930793799](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49930793799)
 завершився успішно: jobs `Verify on ubuntu-latest`,
 `Verify on windows-latest` і `Verify on macos-latest` пройшли ruff, pytest,
 збірку й встановлення wheel, запуск CLI, звірку звітів з очікуваними
@@ -304,7 +321,7 @@ GitHub Actions run
 
 | № GitHub Issue | Зміна | Перевірка |
 |---|---|---|
-| [Issue #17](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/17) | Об'єктна модель поїздок, підтипи, протокол, frozen-підсумок, loader, тести, CI, README і REPORT | [PR #18](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/18); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49930793799?pr=18) |
+| [Issue #17](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/issues/17) | Об'єктна модель поїздок, підтипи, протокол, frozen-підсумок, loader, тести, CI, README і REPORT | [PR #18](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/pull/18); [успішний CI на трьох ОС](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/actions/runs/49930793799) |
 
 PR #18 злито в `python`, Issue #17 закрито автоматично. Анотований
 Git-тег [`v7.0.0`](https://github.com/Dungiuv/CPPT_DIREI_YT_KI-303_1/releases/tag/v7.0.0) стоїть на коміті злиття
